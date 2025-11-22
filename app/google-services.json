@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "505163171204",
+    "project_id": "senjacoffee-5126b",
+    "storage_bucket": "senjacoffee-5126b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:505163171204:android:fcba23297e20233059c9d1",
+        "android_client_info": {
+          "package_name": "com.learningwithkelvin.senjacoffe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGzPd5CVLL5cPqMGPl73WdTY6BNU0p0fc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
