@@ -3,21 +3,11 @@ package com.learningwithkelvin.senjacoffe.activities
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.core.view.ViewCompat
-import androidx.transition.Visibility
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.learningwithkelvin.senjacoffe.R
+import com.learningwithkelvin.senjacoffe.adapters.CategoryAdapter
 import com.learningwithkelvin.senjacoffe.databinding.ActivityMainBinding
-import com.learningwithkelvin.senjacoffe.ui.theme.SenjaCoffeTheme
 import com.learningwithkelvin.senjacoffe.viewmodel.MainViewModel
 
 class MainActivity : ComponentActivity() {
@@ -30,6 +20,21 @@ class MainActivity : ComponentActivity() {
         binding= ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         initBanner()
+        initCategory()
+    }
+
+    private fun initCategory() {
+        binding.apply {
+            progressBarCategory.visibility = View.VISIBLE
+            viewModel.loadCategory().observeForever {
+                categoryView.adapter = CategoryAdapter(it)
+                categoryView.layoutManager =
+                    LinearLayoutManager(this@MainActivity,
+                        LinearLayoutManager.HORIZONTAL, false)
+                progressBarCategory.visibility = View.GONE
+            }
+            viewModel.loadCategory()
+        }
     }
 
     private fun initBanner() {
