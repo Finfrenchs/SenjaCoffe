@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import com.learningwithkelvin.senjacoffe.domain.BannerModel
 import com.learningwithkelvin.senjacoffe.domain.CategoryModel
+import com.learningwithkelvin.senjacoffe.domain.ItemsModel
 import com.learningwithkelvin.senjacoffe.repository.MainRepository
 
 class MainViewModel: ViewModel() {
@@ -15,5 +16,9 @@ class MainViewModel: ViewModel() {
 
     fun loadCategory(): LiveData<MutableList<CategoryModel>> {
         return repository.loadCategory()
+    }
+
+    fun loadPopular(): LiveData<MutableList<ItemsModel>> {
+        return repository.loadPopular()
     }
 }

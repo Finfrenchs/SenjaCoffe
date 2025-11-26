@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.learningwithkelvin.senjacoffe.adapters.CategoryAdapter
+import com.learningwithkelvin.senjacoffe.adapters.PopularAdapter
 import com.learningwithkelvin.senjacoffe.databinding.ActivityMainBinding
 import com.learningwithkelvin.senjacoffe.viewmodel.MainViewModel
 
@@ -21,6 +22,20 @@ class MainActivity : ComponentActivity() {
         setContentView(binding.root)
         initBanner()
         initCategory()
+        initPopular()
+    }
+
+    private fun initPopular() {
+        binding.apply {
+            progressBarPopular.visibility = View.VISIBLE
+            viewModel.loadPopular().observeForever {
+                popularView.adapter = PopularAdapter(it)
+                popularView.layoutManager =
+                    LinearLayoutManager(this@MainActivity,
+                        LinearLayoutManager.HORIZONTAL, false)
+                progressBarPopular.visibility = View.GONE
+            }
+        }
     }
 
     private fun initCategory() {
@@ -33,7 +48,6 @@ class MainActivity : ComponentActivity() {
                         LinearLayoutManager.HORIZONTAL, false)
                 progressBarCategory.visibility = View.GONE
             }
-            viewModel.loadCategory()
         }
     }
 
@@ -46,7 +60,6 @@ class MainActivity : ComponentActivity() {
                     .into(banner)
                 progressBarBanner.visibility = View.GONE
             }
-            viewModel.loadBanner()
         }
     }
 }
